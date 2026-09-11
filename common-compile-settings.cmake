@@ -56,5 +56,5 @@ function (set_compile_settings target)
     internal__set_compile_options(compile_settings)
   endif ()
 
-  target_link_libraries(${target} PRIVATE compile_settings)
+  target_link_libraries(${target} PRIVATE $<BUILD_INTERFACE:compile_settings>)
 endfunction ()
