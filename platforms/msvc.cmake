@@ -122,15 +122,7 @@ function (internal__set_compile_options target)
     "WIN32_LEAN_AND_MEAN"
   )
 
-  if (OPTIMIZATION_ENABLE_AVX)
-      target_compile_options(${target} INTERFACE "/arch:AVX")
-  endif ()
-  if (OPTIMIZATION_ENABLE_AVX2)
-      target_compile_options(${target} INTERFACE "/arch:AVX2")
-  endif ()
-  if (OPTIMIZATION_ENABLE_AVX512)
-      target_compile_options(${target} INTERFACE "/arch:AVX512")
-  endif ()
+  target_compile_options(${target} INTERFACE "/arch:AVX2")
 
   if (GHOUL_OPTIMIZATION_ENABLE_OTHER_OPTIMIZATIONS)
     target_compile_options(${target} INTERFACE

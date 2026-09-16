@@ -28,6 +28,10 @@
 
 function (internal__set_compile_options target)
   target_compile_options(${target} INTERFACE
+    "-march=x86-64-v3"
+  )
+
+  target_compile_options(${target} INTERFACE
     "-Wall"
     "-Wextra"
     "-Wmost"

@@ -23,22 +23,7 @@
 ##########################################################################################
 
 if (MSVC)
-  option(OPTIMIZATION_ENABLE_AVX "Enable AVX instruction set for compilation" OFF)
-  option(OPTIMIZATION_ENABLE_AVX2 "Enable AVX2 instruction set for compilation" OFF)
-  option(OPTIMIZATION_ENABLE_AVX512 "Enable AVX2 instruction set for compilation" OFF)
   option(OPTIMIZATION_ENABLE_OTHER_OPTIMIZATIONS "Enable other optimizations, like LTCG, intrinsics, etc")
-
-  if (OPTIMIZATION_ENABLE_AVX AND OPTIMIZATION_ENABLE_AVX2)
-    message(FATAL_ERROR "Cannot enable AVX and AVX2 instructions simultaneously")
-  endif ()
-
-  if (OPTIMIZATION_ENABLE_AVX AND OPTIMIZATION_ENABLE_AVX512)
-    message(FATAL_ERROR "Cannot enable AVX and AVX512 instructions simultaneously")
-  endif ()
-
-  if (OPTIMIZATION_ENABLE_AVX2 AND OPTIMIZATION_ENABLE_AVX512)
-    message(FATAL_ERROR "Cannot enable AVX2 and AVX512 instructions simultaneously")
-  endif ()
 
   include(${CMAKE_CURRENT_LIST_DIR}/platforms/msvc.cmake)
 elseif (CMAKE_CXX_COMPILER_ID MATCHES ".*Clang")
