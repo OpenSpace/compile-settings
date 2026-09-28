@@ -124,13 +124,13 @@ function (internal__set_compile_options target)
 
   target_compile_options(${target} INTERFACE "/arch:AVX2")
 
-  if (GHOUL_OPTIMIZATION_ENABLE_OTHER_OPTIMIZATIONS)
+  if (OPENSPACE_OPTIMIZATION_ENABLE_OTHER_OPTIMIZATIONS)
     target_compile_options(${target} INTERFACE
       "/Oi" # usage of intrinsic functions
       "/GL" # Whole program optimization
     )
   else ()
-    if (GHOUL_ENABLE_EDIT_CONTINUE)
+    if (OPENSPACE_ENABLE_EDIT_CONTINUE)
       target_compile_options(${target} INTERFACE
         "/ZI" # Edit and continue support
       )
